@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connectopia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(to bottom, #2b1e4a, #1b1133);
+            color: #ffffff;
+        }
+
+        .header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(10, 10, 10, 0.95);
+            z-index: 999;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(139, 69, 219, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #9f7aea;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links li a:hover {
+            color: #00bfff;
+            transform: translateY(-2px);
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00bfff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            height: 100vh;
+            padding: 2rem 4rem;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                        url('assets/Neon Gaze in a Cyberpunk World.png');
+            background-size: cover;
+            background-position: center;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(159, 122, 234, 0.1), rgba(0, 191, 255, 0.1));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 2;
+            position: relative;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #9f7aea;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin: 1rem 0;
+            font-weight: 700;
+            background: linear-gradient(45deg, #00bfff, #9f7aea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+
+        .enter-arena-btn, .play-button {
+            background: linear-gradient(45deg, #00bfff, #9f7aea);
+            color: #fff;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .enter-arena-btn:hover, .play-button:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 191, 255, 0.4);
+        }
+
+        .enter-arena-btn::before, .play-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .enter-arena-btn:hover::before, .play-button:hover::before {
+            left: 100%;
+        }
+
+        .about-container, .game-container, .games-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6rem 4rem;
+            gap: 4rem;
+        }
+
+        .about-content, .game-info {
+            flex: 1;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-content h2, .game-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #00bfff;
+            font-weight: 700;
+        }
+
+        .about-image, .game-board {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-image {
+            font-size: 8rem;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 0 20px rgba(0, 191, 255, 0.5));
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(7, 60px);
+            grid-gap: 10px;
+            justify-content: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .game-slot {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #333, #111);
+            border-radius: 50%;
+            border: 2px solid #444;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .game-slot:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.6);
+        }
+
+        .games-grid {
+            padding: 6rem 4rem;
+            background: linear-gradient(135deg, #1c1331, #2d1b4e);
+        }
+
+        .games-grid h2 {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #00bfff;
+            font-weight: 700;
+        }
+
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0, 191, 255, 0.1), rgba(159, 122, 234, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .game-card:hover::before {
+            opacity: 1;
+        }
+
+        .game-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 191, 255, 0.3);
+        }
+
+        .game-card-image {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .game-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #9f7aea;
+            font-weight: 600;
+        }
+
+        .game-card p {
+            margin-bottom: 1.5rem;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #120b26, #1a0d33);
+            color: #bbb;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #00bfff;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-section p {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .footer-section p a {
+            color: #9f7aea;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section p a:hover {
+            color: #00bfff;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-container, .game-container {
+                flex-direction: column;
+                padding: 4rem 2rem;
+            }
+
+            .games-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links li a {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Connect Four Game Styles */
+        .connect-four {
+            background: linear-gradient(135deg, #2d1b4e, #1c1331);
+            padding: 6rem 4rem;
+        }
+
+        .connect-four .game-container {
+            flex-direction: row-reverse;
+        }
+
+        .connect-four .game-info {
+            text-align: left;
+        }
+
+        .connect-four .game-info h3 {
+            color: #9f7aea;
+        }
+
+        /* Animation for game slots */
+        .game-slot.animate {
+            animation: drop 0.5s ease-in-out;
+        }
+
+        @keyframes drop {
+            0% { transform: translateY(-100px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .play-button {
+  background: linear-gradient(45deg, #45b7d1, #4ecdc4);
+  border: none;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  color: white;
+  border-radius: 50px;
+  cursor: pointer;
+  text-align: center;
+  display: inline-block;
+  transition: all 0.3s ease;
+  text-decoration: none; /* important for <a> */
+}
+.play-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(69, 183, 209, 0.4);
+}
+
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Connectopia</div>
+        <nav class="nav">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#games">Games</a></li>
+                <li><a href="#stats">Stats</a></li>
+                <li><a href="#settings">Settings</a></li>
+                <li><a href="#login">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-subtitle">Ultimate Gaming Platform</div>
+            <h1>Connectopia</h1>
+            <p>The premier gaming platform that connects entertainment and gaming news. We go beyond just games - immerse yourself in a world where competitive gaming meets cutting-edge technology.</p>
+            <button class="enter-arena-btn" onclick="scrollToSection('games')">Enter Arena</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about fade-in">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="assets/game.jpg" width="400" height="400">
+            </div>
+            <div class="about-content">
+                <h2>Gaming Revolution</h2>
+                <p>Connectopia is more than just a platform - it's a gaming revolution. We bring together passionate gamers, cutting-edge tech, and immersive experiences that redefine gaming.</p>
+                <p>From casual players to esports pros, our platform provides the ultimate environment to showcase skills, compete, and stay updated with trends and news.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connect Four Game Section -->
+    <section class="connect-four fade-in" id="games">
+        <div class="game-container">
+            <div class="game-board">
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+                <div class="game-slot" onclick="dropPiece(this)"></div>
+            </div>
+            <div class="game-info">
+    <h3>Connect Four</h3>
+    <p>Master the ultimate strategy game. Challenge your tactical thinking. Connect four pieces in a row to win—horizontally, vertically, or diagonally.</p>
+    <a href="game.html" class="play-button">Play Now</a>
+</div>
+
+        </div>
+    </section>
+
+    <!-- Games Grid Section -->
+    <section class="games-grid fade-in">
+        <h2>Featured Games</h2>
+        <div class="games-container">
+            <div class="game-card">
+                <div class="game-card-image">
+                    <img src="https://media.istockphoto.com/id/1335020254/vector/blue-lightning-hit-effect-on-black-background.jpg?s=612x612&w=0&k=20&c=QcrbiX28soWhme64koVvaLruLt-2obap8ZbwNfoE9pQ=" width="200" height="200">
+                </div>
+                <h3>Lightning Strike</h3>
+                <p>Reflex-based arcade action. Dodge obstacles, survive the chaos, and prove you're the fastest gamer alive.</p>
+                <button class="play-button" onclick="playGame('lightning')">Play Now</button>
+            </div>
+            <div class="game-card">
+                <div class="game-card-image">   
+                <img src="https://wallpapersok.com/images/hd/human-mind-in-matrix-code-background-116aufqjq87afufa.jpg" width="200" height="200">
+</div>
+                <h3>Mind Matrix</h3>
+                <p>Solve logic puzzles and decode the matrix. Unlock your inner genius through levels of complex challenges.</p>
+                <button class="play-button" onclick="playGame('matrix')">Play Now</button>
+            </div>
+            <div class="game-card">
+                <div class="game-card-image">
+                                    <img src="https://img.freepik.com/free-photo/professional-esport-gamer-playing-game-tournament_53876-96330.jpg?semt=ais_hybrid&w=740" width="200" height="200">
+
+                </div>
+                <h3>Precision Master</h3>
+                <p>Sharpen your aim and dominate the board. Precision, patience, and focus are key to becoming the master.</p>
+                <button class="play-button" onclick="playGame('precision')">Play Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Connectopia</h3>
+                <p>The ultimate gaming platform for players, creators, and fans. Experience competitive gaming and immersive adventures in one place.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#home">Home</a></p>
+                <p><a href="#games">Games</a></p>
+                <p><a href="#tournaments">Tournaments</a></p>
+                <p><a href="#leaderboards">Leaderboards</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Gaming Community</h3>
+                <p><a href="#discord">Discord Server</a></p>
+                <p><a href="#forum">Gaming Forum</a></p>
+                <p><a href="#esports">Esports Hub</a></p>
+                <p><a href="#streaming">Live Streaming</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Stay Connected</h3>
+                <p>Join us for updates, news, and events. Don't miss out on the future of gaming.</p>
+                <p><a href="#newsletter">Newsletter</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Connectopia. All rights reserved. | The Ultimate Gaming Experience</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Connect Four Game Logic
+        let currentPlayer = 1;
+        let gameBoard = Array(42).fill(0);
+        let gameActive = true;
+
+        function dropPiece(slot) {
+            if (!gameActive) return;
+            
+            const slots = document.querySelectorAll('.game-slot');
+            const slotIndex = Array.from(slots).indexOf(slot);
+            const column = slotIndex % 7;
+            
+            // Find the lowest empty slot in the column
+            for (let row = 5; row >= 0; row--) {
+                const index = row * 7 + column;
+                if (gameBoard[index] === 0) {
+                    gameBoard[index] = currentPlayer;
+                    const targetSlot = slots[index];
+                    targetSlot.style.background = currentPlayer === 1 ? 
+                        'radial-gradient(circle, #ff6b6b, #ee5a52)' : 
+                        'radial-gradient(circle, #4ecdc4, #45b7aa)';
+                    targetSlot.classList.add('animate');
+                    
+                    setTimeout(() => {
+                        targetSlot.classList.remove('animate');
+                    }, 500);
+                    
+                    if (checkWin(index)) {
+                        setTimeout(() => {
+                            alert(`Player ${currentPlayer} wins!`);
+                            resetGame();
+                        }, 600);
+                        return;
+                    }
+                    
+                    currentPlayer = currentPlayer === 1 ? 2 : 1;
+                    return;
+                }
+            }
+        }
+
+        function checkWin(index) {
+            const row = Math.floor(index / 7);
+            const col = index % 7;
+            const player = gameBoard[index];
+            
+            // Check horizontal, vertical, and diagonal
+            const directions = [
+                [0, 1], [1, 0], [1, 1], [1, -1]
+            ];
+            
+            for (let [dr, dc] of directions) {
+                let count = 1;
+                
+                // Check positive direction
+                for (let i = 1; i < 4; i++) {
+                    const newRow = row + dr * i;
+                    const newCol = col + dc * i;
+                    if (newRow >= 0 && newRow < 6 && newCol >= 0 && newCol < 7) {
+                        const newIndex = newRow * 7 + newCol;
+                        if (gameBoard[newIndex] === player) {
+                            count++;
+                        } else {
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                }
+                
+                // Check negative direction
+                for (let i = 1; i < 4; i++) {
+                    const newRow = row - dr * i;
+                    const newCol = col - dc * i;
+                    if (newRow >= 0 && newRow < 6 && newCol >= 0 && newCol < 7) {
+                        const newIndex = newRow * 7 + newCol;
+                        if (gameBoard[newIndex] === player) {
+                            count++;
+                        } else {
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                }
+                
+                if (count >= 4) {
+                    return true;
+                }
+            }
+            
+            return false;
+        }
+
+        function resetGame() {
+            gameBoard = Array(42).fill(0);
+            currentPlayer = 1;
+            gameActive = true;
+            
+            document.querySelectorAll('.game-slot').forEach(slot => {
+                slot.style.background = 'radial-gradient(circle, #333, #111)';
+                slot.classList.remove('animate');
+            });
+        }
+
+        function playGame(gameType) {
+            const messages = {
+                lightning: "⚡ Lightning Strike - Coming Soon! Get ready for high-speed action!",
+                matrix: "🧩 Mind Matrix - Prepare your brain for the ultimate puzzle challenge!",
+                precision: "🎯 Precision Master - Sharpen your aim and focus!"
+            };
+            
+            alert(messages[gameType]);
+        }
+
+        // Add some interactive effects
+        document.querySelectorAll('.game-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) scale(1.02) rotateY(5deg)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1) rotateY(0)';
+            });
+        });
+
+        // Header background change on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(10, 10, 10, 0.98)';
+            } else {
+                header.style.background = 'rgba(10, 10, 10, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>

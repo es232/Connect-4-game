@@ -1,0 +1,165 @@
+/* ================ GLOBAL ================= */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #080008;
+  color: #fff;
+  overflow-x:hidden;
+}
+a { color: #fff; text-decoration:none; }
+
+/* ================ HERO ================== */
+.hero {
+  height: 90vh;
+  display:flex;
+  align-items:center;
+  padding:0 5%;
+  background:
+    linear-gradient(135deg, rgba(75,0,75,0.7), rgba(0,0,0,0.7)),
+    url('hero-bg-gamer.jpg') center/cover no-repeat;
+}
+.hero-content { max-width:600px; animation: fadeUp 1s ease-out; }
+.hero h1 { font-size:3rem; margin-bottom:1rem; }
+.hero p { font-size:1.2rem; line-height:1.5; margin-bottom:2rem; opacity:0.9; }
+.cta-button {
+  background: #8A00FF;
+  padding:1rem 2.5rem;
+  border:none;
+  border-radius:50px;
+  font-size:1.1rem;
+  cursor:pointer;
+  transition: all 0.3s ease;
+  box-shadow:0 0 20px #8A00FF;
+}
+.cta-button:hover {
+  background:#B800FF;
+  transform: translateY(-3px);
+}
+
+/* ================ INFO ================== */
+.info {
+  display:flex;
+  align-items:center;
+  padding:5rem 5%;
+  gap:2rem;
+  animation: fadeUp 1s ease-out;
+}
+.info-text { flex:1; }
+.info-text h2 { font-size:2.5rem; margin-bottom:1rem; color:#B800FF; }
+.info-text p { font-size:1.1rem; line-height:1.6; opacity:0.9; }
+.info-image img {
+  flex:1;
+  width:100%;
+  border-radius:15px;
+  box-shadow:0 0 20px rgba(0,0,0,0.7);
+}
+
+/* ================ CONNECT 4 ======== */
+.connect-four {
+  display:flex;
+  align-items:center;
+  padding:5rem 5%;
+  gap:3rem;
+  background:#100010;
+}
+.game-image img {
+  width:100%;
+  max-width:400px;
+  border-radius:15px;
+  box-shadow: 0 0 20px #8A00FF;
+  animation: fadeLeft 1s ease-out;
+}
+.game-info {
+  flex:1;
+  animation: fadeRight 1s ease-out;
+}
+.game-info h3 { font-size:2.5rem; margin-bottom:1rem; color:#B800FF; }
+.game-info p { font-size:1.1rem; line-height:1.6; opacity:0.9; margin-bottom:2rem; }
+.play-button {
+  background:#8A00FF;
+  padding:0.8rem 2rem;
+  border:none;
+  border-radius:50px;
+  cursor:pointer;
+  font-size:1rem;
+  transition: all 0.3s ease;
+  box-shadow:0 0 15px #8A00FF;
+}
+.play-button:hover {
+  background:#B800FF;
+  transform: translateY(-2px);
+}
+
+/* ================ FEATURED GAMES ======== */
+.games-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap:2rem;
+  padding:5rem;
+  background:#080010;
+}
+.game-card {
+  background: rgba(255,255,255,0.05);
+  border-radius:20px;
+  text-align: center;
+  padding:2rem;
+  backdrop-filter: blur(8px);
+  border:1px solid rgba(255,255,255,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.game-card img {
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:1rem;
+  animation: zoomIn 0.8s ease-out;
+}
+.game-card h4 {
+  font-size:1.5rem;
+  margin-bottom:0.8rem;
+  color:#B800FF;
+}
+.game-card p { font-size:1rem; line-height:1.5; opacity:0.9; margin-bottom:1rem; }
+.game-card:hover {
+  transform: translateY(-8px);
+  box-shadow:0 0 25px #8A00FF;
+}
+.game-card .play-button {
+  padding:0.6rem 1.5rem;
+  font-size:1rem;
+  box-shadow:0 0 10px #8A00FF;
+}
+
+/* ================ FOOTER ============== */
+footer {
+  padding:3rem 5%;
+  background:#0a000a;
+  text-align:center;
+  font-size:0.9rem;
+  border-top:1px solid rgba(255,255,255,0.1);
+}
+
+/* ================ ANIMATIONS =========== */
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(30px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+@keyframes fadeLeft {
+  from { opacity:0; transform: translateX(-50px); }
+  to   { opacity:1; transform: translateX(0); }
+}
+@keyframes fadeRight {
+  from { opacity:0; transform: translateX(50px); }
+  to   { opacity:1; transform: translateX(0); }
+}
+@keyframes zoomIn {
+  from { opacity:0; transform: scale(0.8); }
+  to { opacity:1; transform: scale(1); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:992px) {
+  .info, .connect-four { flex-direction: column; text-align:center; }
+  .connect-four .game-info { margin-top:2rem; }
+}
